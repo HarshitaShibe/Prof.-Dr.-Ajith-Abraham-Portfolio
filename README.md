@@ -17,6 +17,7 @@
 
 <p>
   <a href="https://dr-ajith-abraham-portfolio.vercel.app">Live Site</a> &nbsp;•&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;•&nbsp;
   <a href="#getting-started">Getting Started</a> &nbsp;•&nbsp;
   <a href="#updating-content">Updating Content</a> &nbsp;•&nbsp;
   <a href="#designed--developed-by">Author</a>
@@ -31,6 +32,8 @@ This is the official academic portfolio of **Prof. Dr. Ajith Abraham**, Vice Cha
 Showcasing more than 1,500 publications by hand isn't practical, so this site builds the publication list straight from the CV. It checks every link and citation count against Crossref, Unpaywall, Google Scholar and OpenAlex, and never guesses: uncertain matches are left out for review.
 
 > I designed, developed and deployed this website as an **SDE Intern at Greenbit Solutions**. It was a client project for **Prof. Dr. Ajith Abraham**, and I handled it end to end: the **UI/UX design**, the **development**, the **data pipeline** and the **deployment** to production.
+
+<p align="center"><img src="docs/screenshots/home.webp" alt="Portfolio home page" width="100%" /></p>
 
 ---
 
@@ -49,6 +52,34 @@ Showcasing more than 1,500 publications by hand isn't practical, so this site bu
 ### Pages
 
 Home · Career & Leadership · Research · Funding · Entrepreneurship · Publications · Journals & Publishers · Most Cited · Media & Gallery · Contact
+
+---
+
+## Screenshots
+
+### Home
+
+| Biography & Academic Journey | Career & Leadership |
+|---|---|
+| ![Biography](docs/screenshots/biography.webp) | ![Career & Leadership](docs/screenshots/career.webp) |
+
+### Research & Publications
+
+| Research in Action | Publications |
+|---|---|
+| ![Research](docs/screenshots/research.webp) | ![Publications](docs/screenshots/publications.webp) |
+
+| Most Cited Research Papers | Journals & Publishers |
+|---|---|
+| ![Most Cited](docs/screenshots/most-cited.webp) | ![Journals & Publishers](docs/screenshots/journals.webp) |
+
+### Media, Contact & Mobile
+
+| Moments & Milestones | Contact |
+|---|---|
+| ![Media & Gallery](docs/screenshots/media.webp) | ![Contact](docs/screenshots/contact.webp) |
+
+<p align="center"><img src="docs/screenshots/mobile-home.webp" alt="Mobile view" width="260" /></p>
 
 ---
 
