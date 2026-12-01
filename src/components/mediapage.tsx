@@ -24,7 +24,7 @@ const CSS = `
 }
 .md-links { background: #24476B; color: #fff; padding: 72px 24px 72px; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
 .md-lh { margin: 0 0 40px; color: #fff; text-align: center; font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 600; letter-spacing: -.04em; }
-.md-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.md-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
 .md-eb { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 18px; padding: 6px 16px; border-radius: 999px; font-size: .78rem; font-weight: 500;
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #fff; }
 .md-top { text-align: center; }
@@ -34,6 +34,7 @@ const CSS = `
 .md-grid.in .md-card { opacity: 1; transform: none; }
 .md-grid.in .md-card:nth-child(2) { transition-delay: .08s, 0s, 0s, 0s; }
 .md-grid.in .md-card:nth-child(3) { transition-delay: .16s, 0s, 0s, 0s; }
+.md-grid.in .md-card:nth-child(4) { transition-delay: .24s, 0s, 0s, 0s; }
 .md-grid.in .md-card:hover, .md-grid.in .md-card:focus-visible { background: rgba(255,255,255,.15); transform: scale(1.03); box-shadow: 0 0 0 4px rgba(255,255,255,.14); outline: none; transition-delay: 0s; }
 .md-ic { display: inline-flex; }
 .md-ct { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; margin-top: 4px; }
@@ -67,12 +68,18 @@ const CSS = `
 const LINKS = [
   { href: 'https://www.youtube.com/@ajith_abraham', icon: <BrandBadge brand="youtube" size={44} />, title: 'YouTube Channel', desc: 'Talks, lectures and conversations from Prof. Dr. Ajith Abraham.', cta: 'Watch on YouTube' },
   { href: 'https://www.linkedin.com/posts/ajithabraham_artificialintelligence-researchcollaboration-activity-7482763604186812417-U-ao', icon: <BrandBadge brand="linkedin" size={44} />, title: 'LinkedIn Post', desc: 'Artificial intelligence and research collaboration.', cta: 'View on LinkedIn' },
-  { href: 'https://www.linkedin.com/posts/ajithabraham_activity-7491104519578148864-ynSd', icon: <BrandBadge brand="linkedin" size={44} />, title: 'LinkedIn Post', desc: 'Latest update shared by Prof. Dr. Ajith Abraham.', cta: 'View on LinkedIn' },
+  { href: 'https://lnkd.in/p/gAFA8TGH', icon: <BrandBadge brand="linkedin" size={44} />, title: 'Artificial Intelligence Journey (AIJ) 2026 – Moscow, Russia', desc: 'Conference highlights shared on LinkedIn.', cta: 'View on LinkedIn' },
+  { href: 'https://www.linkedin.com/pulse/interview-russian-network-media-outlet-ajith-abraham-zyggc/', icon: <BrandBadge brand="linkedin" size={44} />, title: 'Russian Network Media Interview', desc: 'An interview with Prof. Dr. Ajith Abraham on a Russian network media outlet.', cta: 'Read on LinkedIn' },
 ]
 
-/* The gallery strip below "Watch & Follow": every photo in public/wall/ (1.jpg ... 141.jpg) */
-export const TOTAL_PHOTOS = 141
-const PHOTOS = Array.from({ length: TOTAL_PHOTOS }, (_, i) => `/wall/${i + 1}.jpg`)
+/* The gallery strip below "Watch & Follow": every photo in public/wall/ (1.jpg ... 144.jpg) */
+export const TOTAL_PHOTOS = 144
+// Newest photos shown first in the gallery, then the rest in order.
+const FEATURED_FIRST = [142, 143, 144]
+const PHOTOS = [
+  ...FEATURED_FIRST,
+  ...Array.from({ length: TOTAL_PHOTOS }, (_, i) => i + 1).filter((n) => !FEATURED_FIRST.includes(n)),
+].map((n) => `/wall/${n}.jpg`)
 
 export default function MediaPage() {
   // fewer, narrower columns on phones so the photos stay a good size
